@@ -108,3 +108,46 @@ When the user requests any of the 19 effects below, generate clean, production-r
 After creating the `SKILL.md` file:
 1. Verify the file exists and confirm the exact installation path.
 2. List the 19 registered effect triggers briefly so I know the skill is ready to use.
+
+## Selection Workflow (apply when editing a video)
+
+Before choosing effects, analyze the video and state the reading:
+- **Format:** aspect ratio (16:9 or 9:16), length, talking-head vs. screen recording vs. product footage.
+- **Content cues:** mentions of numbers or growth (Growth Curve, Digital Zoom), messages or chat (Chat Takeover), checklists or steps (Checklist Pop), product or app (Phone Mockup), a before/after or grading story (Studio Reveal), a person to feature (Magazine Cover, Frame Break, Green Screen).
+- **Pacing rules:**
+  - Use at most one hero effect every 8–10 seconds; keep the rest of the cut clean.
+  - Keep the speaker's face visible most of the time, especially with B-roll Overlay or Phone Mockup.
+  - Hold any text long enough to read (roughly 3–5 seconds for short lines).
+  - Match effect energy to content: Snap Zoom and Checklist Pop for upbeat tips; Dolly Zoom, Studio Reveal and Liquid Glass for premium or cinematic tone.
+- **Polish rules for a high-end look:**
+  - Use eased curves (ease-in/ease-out or the cubic-bezier values above), never linear motion on position or scale.
+  - Keep one consistent motion language per video (similar durations and easing).
+  - Add subtle sound design to transitions and reveals.
+  - Check 9:16 safe zones for captions and UI overlays.
+- **Report:** tell the user which effects were chosen, where, and why, so they can redirect.
+
+## Research Notes (web search, standard mode)
+
+Confidence: **High** = official or well-known tutorial; **Medium** = editor or vendor tutorial; **Low** = marketing or no direct tutorial found. Re-verify Low items before production use.
+
+1. **Orbit Effect:** Put a null at the subject, parent the camera to it, and rotate the null. After Effects' Orbit Camera only sets end points, not the arc. (Medium–High) https://www.provideocoalition.com/after_effects_apprentice_free_video_creating_an_orbit_camera_rig/
+2. **Chat Takeover:** No direct tutorial found. Approach: keyframe the bubble's shape and scale to frame size, parent the text to it, and use dissolves for entry and exit. (Low) https://www.premiumbeat.com/blog/text-chat-with-action-footage-in-after-effects/ ; https://miracamp.com/learn/premiere-pro/text-message-bubbles
+3. **Frame Escape / Frame Break:** Use a matte or mask on the subject so it extends past the frame border, with keyframed masks to move it out. (Medium) https://education.apple.com/learning-center/T045469A-en_US ; https://4kshooters.net/2021/08/01/check-out-this-dope-out-of-frame-cutout-effect-after-effects-cc-tutorial
+4. **Snap Zoom / Digital Zoom:** Punch-in is for emphasis. Shoot or use 4K for 1080p punch-ins. Ease keyframes if the zoom looks abrupt (Premiere: right-click keyframe, Temporal Interpolation, Ease In/Out). (Medium–High) https://www.tella.com/docs/help/tips/punch-in-zoom-in-on-your-camera ; https://www.premiumbeat.com/blog/create-digital-zooms-4k-footage ; https://www.adobe.com/creativecloud/video/discover/crop-video-in-premiere-pro.html
+5. **Checklist Pop:** No staggered-pop tutorial found. Approach: stagger each item's keyframes, then draw a checkmark with an SVG stroke animation. (Low) https://forum.shotcut.org/t/create-a-green-approved-checkmark-in-shotcut/48557
+6. **Headline Stack:** Kinetic typography uses animators and selectors in After Effects. Keep readability by limiting simultaneous layers. (Medium) https://www.skillshare.com/classes/Kinetic-Typography-Crash-Course-Create-Motion-Graphic-Text/228166134 ; https://www.capcut.com/resource/kinetic-typography-animations/
+7. **Zoom Portal:** Zoom with scale keyframes to the end of the shot, then continue into the next scene. For a full walk-through portal with depth, use a matte and 3D tracking. (High for the zoom method) https://borisfx.com/blog/how-to-do-a-zoom-transition-in-premiere-pro-4-steps/ ; https://www.premiumbeat.com/blog/portal-walk-through-transition-after-effects
+8. **Growth Curve:** Animate an SVG path with stroke-dash, add a counter, and use animated chart presets in editors. (Medium) https://helpx.adobe.com/nz/stock/how-to/animated-charts.html ; https://21st.dev/@21st/components/mg-fin-balance-chart (Remotion code reference, Low–Medium)
+9. **Studio Reveal:** Duplicate the clip, grade the top copy, and keyframe a crop or wipe from 0% to 100% to reveal it. Loop the reveal once or twice for comparison. (Medium) https://motionarray.com/learn/premiere-pro/premiere-pro-before-after-wipe/ ; https://try-wideframe-6ke.pages.dev/blog/how-to-create-before-and-after-comparison-videos
+10. **B-roll Overlay:** Keep the speaker on screen most of the time. B-roll should illustrate the exact words, and each clip should hold for about 3–5 seconds. Cutaways are timed to key phrases. (Medium) https://www.descript.com/blog/article/using-b-roll-a-beginners-guide ; https://www.techsmith.com/blog/b-roll-secret-sauce-great-video/
+11. **Paper Cutout:** Build cut-out shapes from paper textures with pen-tool masks and Curves in After Effects. For a stop-motion feel, step the animation at about 12 fps. Check licenses for textures. (Medium) https://medium.com/@MilesOfRoses/create-a-paper-cut-out-animation-with-after-effects-e4891f6aba95 ; https://www.schoolofmotion.com/blog/stop-motion-after-effects
+12. **Dolly Zoom:** Keyframe scale from the start value to the opposite value at the end, and separate foreground and background where possible. (Medium) https://filmora.wondershare.com/master-class/create-vertigo-dolly-zoom-effect.html ; https://motionarray.com/tutorials/premiere-pro-tutorials/how-to/how-to-get-the-vertigo-effect-in-post-production-premiere-pro-tutorial
+13. **Magazine Cover:** Place the title layer between a clean subject matte and the background. A clean matte is the hardest part, especially at the hair edges. (Medium) https://www.capcut.com/resource/how-to-put-text-behind-a-person-in-capcut ; https://www.alamy.com/blog/how-to-place-text-behind-a-moving-object-in-your-video
+14. **Liquid Glass:** Start with backdrop-filter glassmorphism, then add SVG filters for refraction. Test in target browsers: support varies, and some sources note Firefox and overflow caveats. (Medium) https://www.freecodecamp.org/news/glassmorphism-design-effect-with-html-css/ ; https://blog.logrocket.com/how-create-liquid-glass-effects-css-and-svg/
+15. **Zoom Through Cut:** Accelerate the zoom into the outgoing clip and decelerate into the next, using keyframes or a zoom transition. No dedicated match-cut tutorial found, so treat the 6–8 frame overlap as a starting point. (Medium–Low) https://filmora.wondershare.com/master-class/transition-effect-using-keyframes.html ; https://www.flexclip.com/learn/how-to-zoom-a-video.html
+16. **Green Screen:** Key the background, despill the edges, then add light wrap so the subject sits in the new plate. Overdone light wrap looks soft. Good lighting on set reduces spill. (High) https://support.apple.com/guide/final-cut-pro/ver40b003bc/mac ; https://www.premiumbeat.com/blog/what-is-light-wrapping-tips-tutorials ; https://blog.nobledesktop.com/learn/after-effects/green-screen-removal
+17. **Frame Break:** See item 3. Add a visible frame border and a subject layer that extends past it. (Medium) https://4kshooters.net/2021/08/01/check-out-this-dope-out-of-frame-cutout-effect-after-effects-cc-tutorial
+18. **Digital Zoom:** See item 4. Keep the zoom gentle and eased. (Medium–High) https://www.premiumbeat.com/blog/create-digital-zooms-4k-footage
+19. **Phone Mockup:** Place a 9:16 recording inside a phone frame in a 16:9 project, and use rounded-rectangle masks with a 3D tilt in After Effects. Keep motion minimal. (Medium) https://www.premiumbeat.com/blog/animate-2d-mobile-device-after-effects ; https://rotato.app/blog/video-in-mockup
+
+**Note:** Many search results were vendor or template pages. Use them for terminology and direction, not as step-by-step proof.
